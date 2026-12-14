@@ -1,0 +1,26 @@
+# ---- 构建产物 ----
+out/
+classes/
+remapped/
+*.log
+
+# ---- 游戏 / 第三方依赖（不入库，见 README 的「准备依赖」）----
+libs/*.jar
+libs/fabric-api-split/
+
+# ---- 本机中间文件（MAX_PATH 目录联接等）----
+.mcdeps/
+
+# ---- 交接快照（1.6.0 时代的重复副本，不入库）----
+aimcore-handoff/
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+desktop.ini
+
+# ---- Python ----
+__pycache__/
+*.pyc

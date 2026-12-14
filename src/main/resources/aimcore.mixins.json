@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "dev.sd_dt.aimcore.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CrosshairMixin",
+    "MouseOptionsScreenMixin",
+    "HideVanillaCrosshairMixin",
+    "CsTravelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

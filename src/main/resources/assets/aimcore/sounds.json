@@ -1,0 +1,26 @@
+{
+  "aim_lock_on": {
+    "sounds": [
+      {
+        "name": "aimcore:aim_lock_on",
+        "stream": false
+      }
+    ]
+  },
+  "aim_tick": {
+    "sounds": [
+      {
+        "name": "aimcore:aim_tick",
+        "stream": false
+      }
+    ]
+  },
+  "aim_record_break": {
+    "sounds": [
+      {
+        "name": "aimcore:aim_record_break",
+        "stream": false
+      }
+    ]
+  }
+}
