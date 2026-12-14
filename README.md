@@ -44,6 +44,15 @@
 
 ---
 
+## 安装
+
+1. 装 **Fabric Loader 0.20.1+** for Minecraft **1.21.11**，以及 **Fabric API**。
+2. 从 [Releases](https://github.com/sd-dt/maps-aim-core/releases/latest) 下载 `aimcore-<版本>+1.21.11.jar`，丢进 `mods/`。
+3. 进游戏按 **F8** 打开设置（走 Fabric KeyBinding，可视化改键模组可改这个键）。
+
+只装一个准星模组：本模组会自动关掉其它准星模组，但仍建议把它们从 `mods/` 移走，避免同 id/同注入点冲突。
+升级前先关游戏——旧 jar 被 JVM 锁住时删不掉，两个同名 mod id 并存会直接启动失败。
+
 ## 构建
 
 只用 JDK 21 + PowerShell，不依赖 Gradle：
@@ -109,6 +118,15 @@ _cs2code.py  CS2 分享码解码校验
 - Source 移动公式：`CGameMovement::Friction / Accelerate / AirAccelerate`（Valve SDK）
 - CS2 准星分享码位域：[gist BeepIsla/cs2_crosshair_v3.py](https://gist.github.com/BeepIsla/a9fc08e8987352d82c84798b036eedad)
 - 准星像素与分辨率关系：[swap.gg · CS2 crosshair settings](https://swap.gg/blog/cs2-crosshair-settings)、[prosettings.net · donk](https://prosettings.net/players/donk/)
+
+## 已知限制
+
+- **只做客户端**，服务器上不会生效也不会被识别；但移动曲线会改变你的实际位移，上别人服务器前请自己确认规则。
+- `travel` 注入用 `require = 0`，MC 小版本改了 `method_6091` 签名会静默降级成原版移动（不会崩，但 CS 手感消失）。
+- 冰面按 `(1 - slipperiness) / 0.4` 近似复现，与原版 `slip³` 项不完全一致，冰上急停会比原版滑。
+- 灵敏度只覆盖单一 yaw 常量的游戏；Battlefield、PUBG 各倍镜、手柄不在范围内（一个常量算错不如不算）。
+- 准星尺寸依赖 `refHeight`：导入 CS2 分享码时用码里的 `screen_height`，手动改尺寸记得同步参考高度，否则换分辨率会偏大/偏小。
+- 移植目标是 1.21.11 + Fabric，其它版本需要自己改 `mappings.json` 与中间名。
 
 ## 许可
 
