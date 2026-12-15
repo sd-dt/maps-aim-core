@@ -98,6 +98,8 @@ public final class CrosshairConfig {
     public boolean autoStepUp = false;
     public boolean cssCrouchJump = true;
     public boolean disableSprint = false;
+    /** 开发者选项：开启后在 CS 移动页显示 sv_* 参数滑条（默认隐藏） */
+    public boolean devOptions = false;
 
     public java.util.List<String> aimTimerEntities = new java.util.ArrayList<>(java.util.List.of(
             "minecraft:zombie", "minecraft:skeleton", "minecraft:creeper", "minecraft:spider",

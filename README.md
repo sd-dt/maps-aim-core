@@ -2,7 +2,7 @@
 
 > Minecraft **1.21.11** / Fabric 纯客户端模组：把 CS2 的准星、移动与灵敏度手感搬进 MC。
 >
-> mod id `aimcore` · 作者 sd_dt · 版本 1.11.1
+> mod id `aimcore` · 作者 sd_dt · 版本 1.12.0
 
 这是我自己在用的一个练习/调参向模组，所有数值都尽量对齐 CS2 官方 cvar 与社区实测数据，
 不做「数值碾压」，只在 MC 的原生物理框架里换一套 Source 引擎的移动曲线。
@@ -25,6 +25,7 @@
 - 完整 Source 模型：地面 `Friction → Accelerate`，空中 `AirAccelerate`（wish 投影上限 30 hu/s），
   空中零水平阻尼 —— 所以松开前进键动量天然保持，AD 旋转跳能加速。
 - 参数默认取 CS2 官方值：`sv_friction 5.2`、`sv_accelerate 5.5`、`sv_stopspeed 80`、`sv_maxspeed 320`、`sv_airaccelerate 12`。
+  这些 `sv_*` 滑条默认收在 CS 移动页的 **开发者选项** 里，打开开关才会显示。
 - 速度上限为绝对水平速度（默认 `320 hu/s × 1.10 ≈ 6.7 格/秒`），且在 `travel` HEAD 无条件夹一次，
   突进附魔这类外部注入的速度也绕不过去。
 - 潜行 / 用物 / 方向性减速沿用原版 `movementInput`，冰面摩擦按 `(1 - slipperiness) / 0.4` 复现。
@@ -58,7 +59,7 @@
 只用 JDK 21 + PowerShell，不依赖 Gradle：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.11.1
+powershell -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.12.0
 ```
 
 流程：`javac` 直接编译 yarn 名源码 → 自带 `tools/Remap2` 做 yarn→intermediary 重映射 → 打 jar → 复制进实例 `mods/`。

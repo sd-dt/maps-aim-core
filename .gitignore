@@ -2,6 +2,7 @@
 out/
 classes/
 remapped/
+pkgbuild/
 *.log
 
 # ---- 游戏 / 第三方依赖（不入库，见 README 的「准备依赖」）----

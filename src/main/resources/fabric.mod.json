@@ -1,7 +1,7 @@
 {
     "schemaVersion":  1,
     "id":  "aimcore",
-    "version":  "1.11.1+1.21.11",
+    "version":  "1.12.0+1.21.11",
     "name":  "Map AimCore",
     "description":  "Crosshair + sensitivity + aim timer + CS movement + CS2 import. F8 opens the main screen.",
     "authors":  [

@@ -56,13 +56,18 @@ public class CsMovementScreen extends ScrollScreen {
 
         y = toggle(y, "禁用疾跑", cfg.disableSprint, () -> cfg.disableSprint = !cfg.disableSprint);
 
-        // CS2 官方 cvar 默认：sv_friction 5.2 / sv_accelerate 5.5 / sv_stopspeed 80 / sv_airaccelerate 12
-        y = row(y, "sv_friction 摩擦", 0f, 10f, cfg.svFriction, 0.1f, v -> cfg.svFriction = v);
-        y = row(y, "sv_accelerate 加速", 0f, 10f, cfg.svAccelerate, 0.1f, v -> cfg.svAccelerate = v);
-        y = row(y, "sv_stopspeed 停速阈值", 0f, 200f, cfg.svStopSpeed, 5f, v -> cfg.svStopSpeed = v);
-        y = row(y, "sv_airaccelerate 空中加速", 0f, 20f, cfg.svAirAccelerate, 0.5f, v -> cfg.svAirAccelerate = v);
-        y = row(y, "sv_air_max_wishspeed", 0f, 60f, cfg.svMaxAirSpeed, 1f, v -> cfg.svMaxAirSpeed = v);
-        y = row(y, "speed_cap 水平速度上限(格/tick, 0=默认0.335)", 0f, 1f, cfg.speedCap, 0.01f, v -> cfg.speedCap = v);
+        y = toggle(y, "开发者选项", cfg.devOptions, () -> cfg.devOptions = !cfg.devOptions);
+
+        // 参数调整默认隐藏，只在开发者选项打开时显示
+        if (cfg.devOptions) {
+            // CS2 官方 cvar 默认：sv_friction 5.2 / sv_accelerate 5.5 / sv_stopspeed 80 / sv_airaccelerate 12
+            y = row(y, "sv_friction 摩擦", 0f, 10f, cfg.svFriction, 0.1f, v -> cfg.svFriction = v);
+            y = row(y, "sv_accelerate 加速", 0f, 10f, cfg.svAccelerate, 0.1f, v -> cfg.svAccelerate = v);
+            y = row(y, "sv_stopspeed 停速阈值", 0f, 200f, cfg.svStopSpeed, 5f, v -> cfg.svStopSpeed = v);
+            y = row(y, "sv_airaccelerate 空中加速", 0f, 20f, cfg.svAirAccelerate, 0.5f, v -> cfg.svAirAccelerate = v);
+            y = row(y, "sv_air_max_wishspeed", 0f, 60f, cfg.svMaxAirSpeed, 1f, v -> cfg.svMaxAirSpeed = v);
+            y = row(y, "speed_cap 水平速度上限(格/tick, 0=默认0.335)", 0f, 1f, cfg.speedCap, 0.01f, v -> cfg.speedCap = v);
+        }
 
         y += 4;
 
@@ -180,7 +185,9 @@ public class CsMovementScreen extends ScrollScreen {
                         (cfg.speedCap > 0.01f ? cfg.speedCap : 0.335f) * 20.0)),
                 left, height - 52, 0xFF808080);
         ctx.drawTextWithShadow(this.textRenderer,
-                Text.literal("连跳: 原版自带（按住跳跃键即可）；急停: 反按方向键，约 1 tick 进精确区"),
+                Text.literal(cfg.devOptions
+                        ? "开发者选项已开启：下方为 sv_* 参数调整（调完退出界面即保存）"
+                        : "连跳: 原版自带（按住跳跃键即可）；急停: 反按方向键，约 1 tick 进精确区"),
                 left, height - 40, 0xFF808080);
         renderScrollbar(ctx);
     }
