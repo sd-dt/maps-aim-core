@@ -1,8 +1,8 @@
 # Map's aim core
 
-> Minecraft **1.21.11** / Fabric 纯客户端模组：把 CS2 的准星、移动与灵敏度手感搬进 MC。
+> Minecraft **1.21.11 / 26.3** / Fabric 纯客户端模组：把 CS2 的准星、移动与灵敏度手感搬进 MC。
 >
-> mod id `aimcore` · 作者 sd_dt · 版本 1.12.0
+> mod id `aimcore` · 作者 sd_dt · 版本 1.12.2
 
 这是我自己在用的一个练习/调参向模组，所有数值都尽量对齐 CS2 官方 cvar 与社区实测数据，
 不做「数值碾压」，只在 MC 的原生物理框架里换一套 Source 引擎的移动曲线。
@@ -47,8 +47,8 @@
 
 ## 安装
 
-1. 装 **Fabric Loader 0.20.1+** for Minecraft **1.21.11**，以及 **Fabric API**。
-2. 从 [Releases](https://github.com/sd-dt/maps-aim-core/releases/latest) 下载 `aimcore-<版本>+1.21.11.jar`，丢进 `mods/`。
+1. 装 **Fabric Loader 0.20.1+**，以及对应版本的 **Fabric API**。
+2. 从 [Releases](https://github.com/sd-dt/maps-aim-core/releases/latest) 下载对应版本号的 jar（`aimcore-<版本>+1.21.11.jar` 或 `aimcore-<版本>+26.3.jar`），丢进 `mods/`。
 3. 进游戏按 **F8** 打开设置（走 Fabric KeyBinding，可视化改键模组可改这个键）。
 
 只装一个准星模组：本模组会自动关掉其它准星模组，但仍建议把它们从 `mods/` 移走，避免同 id/同注入点冲突。
@@ -63,6 +63,16 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.12.0
 ```
 
 流程：`javac` 直接编译 yarn 名源码 → 自带 `tools/Remap2` 做 yarn→intermediary 重映射 → 打 jar → 复制进实例 `mods/`。
+
+### 26.3 构建
+
+26.3 的源码在 `src263/`（全部改用官方名 mojmap，无需 Remap），用 JDK 25：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\build263.ps1
+```
+
+脚本里要改的是 `$JDK`（JDK 25 的 bin 目录）、`$MC`（26.3 客户端 jar）与 `$MODS`（26.3 实例的 mods 目录）。产物为 `out\aimcore-1.12.2+26.3.jar`。
 
 ### 准备依赖（`libs/`，不入库）
 
@@ -127,7 +137,7 @@ _cs2code.py  CS2 分享码解码校验
 - 冰面按 `(1 - slipperiness) / 0.4` 近似复现，与原版 `slip³` 项不完全一致，冰上急停会比原版滑。
 - 灵敏度只覆盖单一 yaw 常量的游戏；Battlefield、PUBG 各倍镜、手柄不在范围内（一个常量算错不如不算）。
 - 准星尺寸依赖 `refHeight`：导入 CS2 分享码时用码里的 `screen_height`，手动改尺寸记得同步参考高度，否则换分辨率会偏大/偏小。
-- 移植目标是 1.21.11 + Fabric，其它版本需要自己改 `mappings.json` 与中间名。
+- 源码分两套：`src/main`（1.21.11，yarn 名 + Remap2）与 `src263/`（26.3，官方名，直接 javac）；其它版本需要自己改源码与映射。
 
 ## 许可
 

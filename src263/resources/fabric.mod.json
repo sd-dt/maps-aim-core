@@ -1,0 +1,29 @@
+{
+    "schemaVersion":  1,
+    "id":  "aimcore",
+    "version":  "1.12.2+26.3",
+    "name":  "Map AimCore",
+    "description":  "Crosshair + sensitivity + aim timer + CS movement + CS2 import. F8 opens the main screen.",
+    "authors":  [
+                    "sd_dt"
+                ],
+    "license":  "MIT",
+    "icon":  "assets/aimcore/icon.png",
+    "environment":  "client",
+    "entrypoints":  {
+                        "client":  [
+                                       "dev.sd_dt.aimcore.AimCoreMod"
+                                   ],
+                        "modmenu":  [
+                                        "dev.sd_dt.aimcore.AimCoreModMenu"
+                                    ]
+                    },
+    "mixins":  [
+                   "aimcore.mixins.json"
+               ],
+    "depends":  {
+                    "fabricloader":  "\u003e=0.16.0",
+                    "minecraft":  "~26.3",
+                    "java":  "\u003e=25"
+                }
+}

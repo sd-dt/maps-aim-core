@@ -1,6 +1,7 @@
 package dev.sd_dt.aimcore.mixin;
 
 import dev.sd_dt.aimcore.CrosshairConfig;
+import dev.sd_dt.aimcore.OlelandCompat;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MovementType;
@@ -74,6 +75,7 @@ public abstract class CsTravelMixin {
     private static boolean LOGGED = false;
     private static int DIAG_HITS = 0;
     private static int DIAG_AIR = 0;
+    private static boolean SANDBOX_LOGGED = false;
 
     /** 原版重力（EntityAttributes.GRAVITY 默认值）与垂直阻尼 */
     private static final double GRAVITY = 0.08;
@@ -144,6 +146,31 @@ public abstract class CsTravelMixin {
 
         if (!cfg.csMovement) return;
 
+        // ---- Oleland 本地沙盒兼容：沙盒世界里自动停用 CS 移动（交回原版物理）----
+        // 沙盒期间 Oleland 把客户端接到它自己的内置服务器（SandboxServer）。此时若仍走
+        // Source 模型，离开沙盒回到真实服务器（TSL/SURV）会被踢：「收到了包含非法玩家移动
+        // 的数据包」（multiplayer.disconnect.invalid_player_movement，见 latest.log
+        // 23:23:42 / 23:38:03 两次都发生在 Sandbox left 后 2 秒内）。退出沙盒后自动恢复。
+        if (OlelandCompat.inSandbox()) {
+            if (!SANDBOX_LOGGED) {
+                SANDBOX_LOGGED = true;
+                System.out.println("[aimcore] Oleland 沙盒世界：已自动停用 CS 移动（交回原版物理）");
+            }
+            return;
+        }
+        if (SANDBOX_LOGGED) {
+            SANDBOX_LOGGED = false;
+            System.out.println("[aimcore] 已离开 Oleland 沙盒世界：CS 移动自动恢复");
+        }
+
+        // ---- 外部自动寻路（Oleda / Baritone）接管输入时，整段交回原版 ----
+        // 这类模组把 ClientPlayerEntity.input（field_3913）换成自己的 Input 子类
+        // （cn.oleda.find.libs.baritone.utils.PlayerMovementInput），由寻路器驱动按键。
+        // 它的寻路代价 / 跳跃轨迹都是按**原版物理**预演的（地面 0.216 巡航、空中 0.91 阻尼），
+        // 被 Source 模型接管后实际轨迹和预演对不上 -> 卡墙、跳过头、绕不出路。
+        // 检测到外部输入控制就整段 return（连 speedCap 硬夹也不做），与原模组行为一致。
+        if (aimcore$externalInputControl(pl)) return;
+
         // 不能用 isCreative() 一刀切：创造模式里跑跳也要生效，真正该交回原版的是「创造飞行」
         boolean flying = false;
         try { flying = pl.getAbilities().flying; } catch (Throwable ignored) {}
@@ -180,6 +207,26 @@ public abstract class CsTravelMixin {
             if (aimcore$run(pl, cfg, movementInput, takeoff0)) ci.cancel();
         } catch (Throwable ignored) {
             // 出任何异常都放弃 cancel，退回原版 travel
+        }
+    }
+
+    /**
+     * 外部模组（自动寻路 / Baritone / Oleda 内置 Baritone）是否正在接管玩家输入。
+     *
+     * <p>Baritone 的 InputOverrideHandler.onTick 在「有强制输入或正在寻路」时把
+     * player.input 换成 PlayerMovementInput（Input 的子类），空闲时换回原版 KeyboardInput。
+     * 只认这两种外部输入类名；原版 KeyboardInput 或其它非寻路输入一律返回 false。
+     */
+    private static boolean aimcore$externalInputControl(ClientPlayerEntity pl) {
+        try {
+            Object in = pl.input;
+            if (in == null) return false;
+            String n = in.getClass().getName();
+            if (n.endsWith("KeyboardInput")) return false;
+            return n.contains("baritone") || n.contains("PlayerMovementInput")
+                    || n.contains("InputOverride");
+        } catch (Throwable t) {
+            return false;
         }
     }
 

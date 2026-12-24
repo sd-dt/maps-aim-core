@@ -32,6 +32,12 @@ public final class CsMovement {
             releaseForwardIfOurs(mc);
             return;
         }
+        // Oleland 本地沙盒世界：自动停用 CS 移动逻辑（与 CsTravelMixin 共用同一判定）
+        if (OlelandCompat.inSandbox()) {
+            releaseJumpIfOurs(mc);
+            releaseForwardIfOurs(mc);
+            return;
+        }
         ClientPlayerEntity p = mc == null ? null : mc.player;
         if (p == null || mc.world == null) {
             releaseJumpIfOurs(mc);
